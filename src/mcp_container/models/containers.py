@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from mcp_container.models.base import PortainerModel
+from mcp_container.models.base import MCPBaseModel
 
 
-class Container(PortainerModel):
+class Container(MCPBaseModel):
     id: str
     name: str
     image: str
@@ -49,7 +49,7 @@ class Container(PortainerModel):
         )
 
 
-class ContainerStats(PortainerModel):
+class ContainerStats(MCPBaseModel):
     cpu_percent: float = 0.0
     memory_usage: int = 0
     memory_limit: int = 0

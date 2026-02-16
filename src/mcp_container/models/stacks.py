@@ -2,16 +2,16 @@
 
 from __future__ import annotations
 
-from mcp_container.models.base import PortainerModel
+from mcp_container.models.base import MCPBaseModel
 
 
-class GitConfig(PortainerModel):
+class GitConfig(MCPBaseModel):
     repo_url: str = ""
     branch: str = ""
     compose_path: str = ""
 
 
-class Stack(PortainerModel):
+class Stack(MCPBaseModel):
     id: int
     name: str
     type: int

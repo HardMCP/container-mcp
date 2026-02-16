@@ -9,7 +9,8 @@ from pydantic import BaseModel
 _BODY_FIELDS = {"description", "body", "content", "details", "notes"}
 
 
-class PortainerModel(BaseModel):
+class MCPBaseModel(BaseModel):
+    """Base model with structured text output."""
     """Base for all Portainer models — provides __str__ in === delimited format."""
 
     def __str__(self) -> str:

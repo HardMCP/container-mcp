@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from mcp_container.models.base import PortainerModel
+from mcp_container.models.base import MCPBaseModel
 
 
-class Volume(PortainerModel):
+class Volume(MCPBaseModel):
     name: str
     driver: str = ""
     mountpoint: str = ""

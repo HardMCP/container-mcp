@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import json
+import os
 import tempfile
 from pathlib import Path
 
 from mcp_container.clients import get_client
 from mcp_container.models.containers import Container
+
+DEFAULT_BATCH_MODEL = os.environ.get("MCP_BATCH_MODEL", "claude-sonnet-4-20250514")
 
 TEMPLATES = {
     "health_check": (
@@ -52,7 +55,7 @@ async def export_container_batch(
             entry = {
                 "custom_id": f"container-{container.id[:12]}",
                 "params": {
-                    "model": "claude-sonnet-4-20250514",
+                    "model": DEFAULT_BATCH_MODEL,
                     "max_tokens": 1024,
                     "messages": [
                         {

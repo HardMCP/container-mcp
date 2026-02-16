@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from mcp_container.models.base import PortainerModel
+from mcp_container.models.base import MCPBaseModel
 
 
-class Image(PortainerModel):
+class Image(MCPBaseModel):
     id: str
     tags: list[str] = []
     size_mb: float = 0.0

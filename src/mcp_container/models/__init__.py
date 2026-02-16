@@ -1,6 +1,6 @@
 """Pydantic models for Portainer API responses."""
 
-from mcp_container.models.base import PortainerModel
+from mcp_container.models.base import MCPBaseModel
 from mcp_container.models.endpoints import Endpoint
 from mcp_container.models.stacks import Stack, GitConfig
 from mcp_container.models.containers import Container, ContainerStats

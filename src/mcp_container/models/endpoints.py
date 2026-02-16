@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from mcp_container.models.base import PortainerModel
+from mcp_container.models.base import MCPBaseModel
 
 
-class Endpoint(PortainerModel):
+class Endpoint(MCPBaseModel):
     id: int
     name: str
     type: int
