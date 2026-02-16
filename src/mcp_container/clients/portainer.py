@@ -94,7 +94,7 @@ class PortainerClient(ContainerClient):
         name: str,
         repository_url: str,
         repository_reference: str = "refs/heads/main",
-        compose_file: str = "docker-compose.yml",
+        compose_file: str = "compose.yaml",
         env: list[dict] | None = None,
     ) -> dict:
         """Create a standalone stack from a git repository."""
@@ -149,7 +149,7 @@ class PortainerClient(ContainerClient):
         endpoint_id: int,
         repository_url: str,
         repository_reference: str = "refs/heads/main",
-        compose_file: str = "docker-compose.yml",
+        compose_file: str = "compose.yaml",
         env: list[dict] | None = None,
         prune: bool = False,
         pull_image: bool = False,

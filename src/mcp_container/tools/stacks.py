@@ -40,7 +40,7 @@ def register(mcp: FastMCP) -> None:
 
     @mcp.tool()
     async def get_stack_file(stack_id: int, provider: str = "") -> str:
-        """Get the docker-compose.yml content for a stack.
+        """Get the compose.yaml content for a stack.
 
         Requires: Authenticated user with endpoint access
 
@@ -57,7 +57,7 @@ def register(mcp: FastMCP) -> None:
         endpoint_id: int,
         name: str,
         repo_url: str,
-        compose_file_path: str = "docker-compose.yml",
+        compose_file_path: str = "compose.yaml",
         branch_ref: str = "main",
         env: list[dict] | None = None,
         provider: str = "",
@@ -95,7 +95,7 @@ def register(mcp: FastMCP) -> None:
         Args:
             endpoint_id: Target endpoint ID.
             name: Stack name.
-            stack_file_content: The full docker-compose.yml content.
+            stack_file_content: The full compose.yaml content.
             env: Optional list of env vars.
             provider: Provider instance name. Empty = default provider.
         """
@@ -108,7 +108,7 @@ def register(mcp: FastMCP) -> None:
         endpoint_id: int,
         stack_id: int,
         repo_url: str,
-        compose_file_path: str = "docker-compose.yml",
+        compose_file_path: str = "compose.yaml",
         branch_ref: str = "main",
         env: list[dict] | None = None,
         prune: bool = False,
@@ -152,7 +152,7 @@ def register(mcp: FastMCP) -> None:
         Args:
             stack_id: The stack ID to update.
             endpoint_id: The endpoint the stack belongs to.
-            stack_file_content: New docker-compose.yml content.
+            stack_file_content: New compose.yaml content.
             env: Optional new list of env vars.
             prune: Remove services not in the new compose file.
             pull_image: Pull latest images before redeploying.

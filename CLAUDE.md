@@ -35,7 +35,7 @@ Git credentials are loaded from config automatically — **never passed as tool 
 **Common:**
 - `list_stacks(endpoint_id?)` — List stacks, optionally filtered by endpoint
 - `get_stack(stack_id)` — Stack details
-- `get_stack_file(stack_id)` — Get docker-compose.yml content
+- `get_stack_file(stack_id)` — Get compose.yaml content
 - `start_stack(stack_id, endpoint_id)` — Start a stopped stack
 - `stop_stack(stack_id, endpoint_id)` — Stop a running stack
 

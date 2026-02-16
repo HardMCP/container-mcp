@@ -18,7 +18,7 @@ TEST_API_KEY = "test-api-key-secret"
 TEST_BASE_URL = "http://localhost:9000"
 TEST_API_BASE = f"{TEST_BASE_URL}/api"
 
-# WireMock URL (matches docker-compose.yml)
+# WireMock URL (matches compose.yaml)
 WIREMOCK_URL = os.getenv("WIREMOCK_URL", "http://localhost:8180")
 
 

@@ -38,7 +38,7 @@ class TestStackModel:
         assert s.endpoint_id == 1
 
     def test_from_api_with_git(self):
-        data = {**SAMPLE_STACKS[0], "GitConfig": {"URL": "https://git.example.com/repo", "ReferenceName": "refs/heads/main", "ConfigFilePath": "docker-compose.yml"}}
+        data = {**SAMPLE_STACKS[0], "GitConfig": {"URL": "https://git.example.com/repo", "ReferenceName": "refs/heads/main", "ConfigFilePath": "compose.yaml"}}
         s = Stack.from_api(data)
         assert s.git_config is not None
         assert s.git_config.repo_url == "https://git.example.com/repo"
