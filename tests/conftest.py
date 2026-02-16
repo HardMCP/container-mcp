@@ -2,10 +2,8 @@
 
 import pytest
 import respx
-from httpx import Response
 
-from mcp_container.config import Settings, get_settings
-import mcp_container.clients.portainer as portainer_mod
+from mcp_container.config import _load_providers, _clients
 
 # --- Test constants ---
 
@@ -16,12 +14,12 @@ TEST_API_BASE = f"{TEST_BASE_URL}/api"
 
 @pytest.fixture(autouse=True)
 def reset_client():
-    """Reset the singleton client between tests."""
-    portainer_mod._client = None
-    get_settings.cache_clear()
+    """Reset cached clients between tests."""
+    _clients.clear()
+    _load_providers.cache_clear()
     yield
-    portainer_mod._client = None
-    get_settings.cache_clear()
+    _clients.clear()
+    _load_providers.cache_clear()
 
 
 @pytest.fixture
@@ -31,10 +29,6 @@ def test_settings(monkeypatch):
     monkeypatch.setenv("PORTAINER_BASE_URL", TEST_BASE_URL)
     monkeypatch.setenv("PORTAINER_GIT_USERNAME", "")
     monkeypatch.setenv("PORTAINER_GIT_TOKEN", "")
-    return Settings(
-        api_key=TEST_API_KEY,  # type: ignore
-        base_url=TEST_BASE_URL,
-    )
 
 
 @pytest.fixture
