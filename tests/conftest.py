@@ -1,15 +1,25 @@
-"""Shared test fixtures for mcp-container."""
+"""Shared test fixtures for mcp-container.
+
+Unit tests use respx mocks (no server needed).
+Integration tests use WireMock containers (docker compose up).
+"""
+
+import os
 
 import pytest
 import respx
 
 from mcp_container.config import _load_providers, _clients
+from mcp_container.clients.portainer import PortainerClient
 
 # --- Test constants ---
 
 TEST_API_KEY = "test-api-key-secret"
 TEST_BASE_URL = "http://localhost:9000"
 TEST_API_BASE = f"{TEST_BASE_URL}/api"
+
+# WireMock URL (matches docker-compose.yml)
+WIREMOCK_URL = os.getenv("WIREMOCK_URL", "http://localhost:8180")
 
 
 @pytest.fixture(autouse=True)
@@ -36,6 +46,29 @@ def mock_api():
     """Provide a respx mock router scoped to the Portainer API base."""
     with respx.mock(base_url=TEST_API_BASE) as r:
         yield r
+
+
+@pytest.fixture
+def client():
+    """PortainerClient for unit tests (respx-mocked)."""
+    return PortainerClient(
+        config={"url": TEST_BASE_URL, "token": TEST_API_KEY},
+        name="test",
+    )
+
+
+import pytest_asyncio
+
+
+@pytest_asyncio.fixture
+async def wiremock_client():
+    """PortainerClient pointed at WireMock (requires docker compose up)."""
+    c = PortainerClient(
+        config={"url": WIREMOCK_URL, "token": TEST_API_KEY},
+        name="wiremock",
+    )
+    yield c
+    await c.close()
 
 
 # --- Sample response data ---

@@ -1,0 +1,11 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/api/endpoints/[0-9]+/docker/containers/[^/]+/logs"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "text/plain" },
+    "body": "2024-01-01 log line 1\n2024-01-01 log line 2\n"
+  }
+}

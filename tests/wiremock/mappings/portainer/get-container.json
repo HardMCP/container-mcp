@@ -1,0 +1,17 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/api/endpoints/[0-9]+/docker/containers/[^/]+/json"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "Id": "abc123def456",
+      "Names": ["/web-nginx-1"],
+      "Image": "nginx:latest",
+      "State": { "Status": "running", "Running": true },
+      "Config": { "Image": "nginx:latest", "Labels": { "com.docker.compose.project": "web" } }
+    }
+  }
+}

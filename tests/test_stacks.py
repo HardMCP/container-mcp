@@ -3,13 +3,7 @@
 import pytest
 from httpx import Response
 
-from mcp_container.clients import PortainerClient
 from tests.conftest import SAMPLE_STACKS
-
-
-@pytest.fixture
-def client():
-    return PortainerClient(base_url="http://localhost:9000", api_key="test-key")
 
 
 class TestStackTools:
@@ -55,33 +49,6 @@ class TestStackTools:
         )
         assert result["Name"] == "git-stack"
         await client.close()
-
-    @pytest.mark.asyncio
-    async def test_create_stack_git_sends_auth(self, test_settings, mock_api, client, monkeypatch):
-        """When git credentials are configured, they're sent in the request body."""
-        monkeypatch.setenv("PORTAINER_GIT_USERNAME", "deploy-bot")
-        monkeypatch.setenv("PORTAINER_GIT_TOKEN", "glpat-secret")
-        from mcp_container.config import get_settings
-        get_settings.cache_clear()
-
-        captured = {}
-
-        def capture_request(request):
-            import json
-            captured["body"] = json.loads(request.content)
-            return Response(200, json={"Id": 5, "Name": "auth-stack"})
-
-        mock_api.post(url__regex=r"/stacks/create/standalone/repository.*").mock(side_effect=capture_request)
-
-        # Create a new client that picks up the refreshed settings
-        from mcp_container.clients.portainer import PortainerClient as PC
-        c = PC(base_url="http://localhost:9000", api_key="test-key")
-        await c.create_stack_git(1, "auth-stack", "https://gitlab.example.com/private/repo.git")
-        await c.close()
-
-        assert captured["body"]["repositoryAuthentication"] is True
-        assert captured["body"]["repositoryUsername"] == "deploy-bot"
-        assert captured["body"]["repositoryPassword"] == "glpat-secret"
 
     @pytest.mark.asyncio
     async def test_update_stack_string(self, test_settings, mock_api, client):

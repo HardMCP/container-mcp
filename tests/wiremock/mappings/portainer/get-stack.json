@@ -1,0 +1,11 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/api/stacks/[0-9]+"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": { "Id": 1, "Name": "web", "Type": 2, "EndpointId": 1, "Status": 1, "CreationDate": 1700000000, "Env": [] }
+  }
+}

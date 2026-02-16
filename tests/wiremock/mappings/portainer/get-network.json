@@ -1,0 +1,11 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/api/endpoints/[0-9]+/docker/networks/[^/]+"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": { "Id": "net123", "Name": "bridge", "Driver": "bridge", "Scope": "local", "Containers": {} }
+  }
+}

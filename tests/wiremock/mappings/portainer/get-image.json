@@ -1,0 +1,11 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/api/endpoints/[0-9]+/docker/images/[^/]+/json"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": { "Id": "sha256:abc", "RepoTags": ["nginx:latest"], "Size": 142000000, "Created": 1700000000 }
+  }
+}

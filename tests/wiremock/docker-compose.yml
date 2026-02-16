@@ -1,0 +1,9 @@
+services:
+  portainer-mock:
+    image: wiremock/wiremock:latest
+    ports:
+      - "${WIREMOCK_PORT:-8180}:8080"
+    volumes:
+      - ./mappings/portainer:/home/wiremock/mappings
+      - ./__files/portainer:/home/wiremock/__files
+    command: ["--verbose"]

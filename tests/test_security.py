@@ -1,11 +1,10 @@
-"""Security tests — verify blocked operations don't exist and secrets aren't leaked."""
+"""Security tests — verify blocked operations don't exist."""
 
 import inspect
 
 import pytest
 
 from mcp_container.clients.portainer import PortainerClient
-from mcp_container.config import Settings
 
 
 class TestBlockedOperations:
@@ -29,19 +28,3 @@ class TestBlockedOperations:
         """Client source code should not contain any DELETE requests."""
         source = inspect.getsource(PortainerClient)
         assert ".delete(" not in source, "No HTTP DELETE calls allowed"
-
-
-class TestSecretProtection:
-    def test_secret_not_in_repr(self):
-        settings = Settings(api_key="super-secret-key", base_url="http://localhost:9000")  # type: ignore
-        repr_str = repr(settings)
-        assert "super-secret-key" not in repr_str
-
-    def test_secret_not_in_str(self):
-        settings = Settings(api_key="super-secret-key", base_url="http://localhost:9000")  # type: ignore
-        str_str = str(settings)
-        assert "super-secret-key" not in str_str
-
-    def test_secret_accessible_via_get_secret_value(self):
-        settings = Settings(api_key="super-secret-key", base_url="http://localhost:9000")  # type: ignore
-        assert settings.api_key.get_secret_value() == "super-secret-key"

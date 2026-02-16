@@ -1,0 +1,11 @@
+{
+  "request": {
+    "method": "PUT",
+    "urlPathPattern": "/api/stacks/[0-9]+/git/redeploy"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": { "Id": 1, "Name": "web", "Type": 2, "EndpointId": 1, "Status": 1 }
+  }
+}

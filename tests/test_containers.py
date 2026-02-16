@@ -3,13 +3,8 @@
 import pytest
 from httpx import Response
 
-from mcp_container.clients import PortainerClient
+from mcp_container.clients.portainer import PortainerClient
 from tests.conftest import SAMPLE_CONTAINERS
-
-
-@pytest.fixture
-def client():
-    return PortainerClient(base_url="http://localhost:9000", api_key="test-key")
 
 
 class TestContainerTools:
