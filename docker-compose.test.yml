@@ -1,0 +1,21 @@
+services:
+  portainer:
+    image: portainer/portainer-ce:latest
+    ports:
+      - "9000:9000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer_data:/data
+    restart: unless-stopped
+
+  mcp-portainer:
+    build: .
+    env_file: .env.test
+    depends_on:
+      - portainer
+    environment:
+      MCP_PORTAINER_BASE_URL: http://portainer:9000
+    restart: unless-stopped
+
+volumes:
+  portainer_data:
