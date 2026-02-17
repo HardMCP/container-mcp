@@ -185,45 +185,33 @@ class PortainerClient(ContainerClient):
         pull_image: bool = True,
         env: list[dict] | None = None,
     ) -> dict:
-        """Redeploy an existing stack (git-based or string-based)."""
+        """Git-pull and redeploy an existing git-based stack."""
         stack = await self.get_stack(stack_id)
-        is_git = stack.get("GitConfig") is not None
-
-        if is_git:
-            username = self._config.get("git_username", "")
-            token = self._config.get("git_token", "")
-            use_auth = bool(username and token)
-
-            body: dict = {
-                "pullImage": pull_image,
-                "repositoryAuthentication": use_auth,
-            }
-            if use_auth:
-                body["repositoryUsername"] = username
-                body["repositoryPassword"] = token
-            if env:
-                body["env"] = env
-            return await self.put(
-                f"/stacks/{stack_id}/git/redeploy",
-                params={"endpointId": endpoint_id},
-                json=body,
+        if stack.get("GitConfig") is None:
+            raise ValueError(
+                f"Stack '{stack.get('Name', stack_id)}' is not git-based. "
+                f"redeploy_stack only works with git-backed stacks. "
+                f"Use update_stack_string to update inline stacks."
             )
-        else:
-            # String-based stack: fetch current file and re-PUT it
-            sf = await self.get_stack_file(stack_id)
-            body = {
-                "stackFileContent": sf.get("StackFileContent", ""),
-                "pullImage": pull_image,
-            }
-            if env:
-                body["env"] = env
-            else:
-                body["env"] = stack.get("Env") or []
-            return await self.put(
-                f"/stacks/{stack_id}",
-                params={"type": 2, "method": "string", "endpointId": endpoint_id},
-                json=body,
-            )
+
+        username = self._config.get("git_username", "")
+        token = self._config.get("git_token", "")
+        use_auth = bool(username and token)
+
+        body: dict = {
+            "pullImage": pull_image,
+            "repositoryAuthentication": use_auth,
+        }
+        if use_auth:
+            body["repositoryUsername"] = username
+            body["repositoryPassword"] = token
+        if env:
+            body["env"] = env
+        return await self.put(
+            f"/stacks/{stack_id}/git/redeploy",
+            params={"endpointId": endpoint_id},
+            json=body,
+        )
 
     async def start_stack(self, stack_id: int, endpoint_id: int) -> dict:
         return await self.post(
