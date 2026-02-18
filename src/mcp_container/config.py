@@ -1,4 +1,4 @@
-"""Configuration — env-based provider config with backward compatibility."""
+"""Configuration — env-based provider config."""
 
 from __future__ import annotations
 
@@ -21,31 +21,10 @@ def parse_providers(prefix: str) -> dict[str, dict[str, Any]]:
     return providers
 
 
-def _legacy_portainer_provider() -> dict[str, dict[str, Any]] | None:
-    """Check for legacy PORTAINER_ env vars."""
-    api_key = os.environ.get("PORTAINER_API_KEY")
-    if not api_key:
-        return None
-    return {
-        "default": {
-            "type": "portainer",
-            "url": os.environ.get("PORTAINER_BASE_URL", "https://portainer.example.com"),
-            "token": api_key,
-            "git_username": os.environ.get("PORTAINER_GIT_USERNAME", ""),
-            "git_token": os.environ.get("PORTAINER_GIT_TOKEN", ""),
-        }
-    }
-
-
 @lru_cache
 def _load_providers() -> dict[str, dict[str, Any]]:
     """Load all container provider configs."""
-    providers = parse_providers("CONTAINER_PROVIDER")
-    if not providers:
-        legacy = _legacy_portainer_provider()
-        if legacy:
-            providers = legacy
-    return providers
+    return parse_providers("CONTAINER_PROVIDER")
 
 
 def get_provider_names() -> list[str]:

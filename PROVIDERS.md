@@ -54,7 +54,3 @@ environment:
   CONTAINER_PROVIDER__PROD__GIT_USERNAME: deploy-bot
   CONTAINER_PROVIDER__PROD__GIT_TOKEN: ${GIT_DEPLOY_TOKEN}
 ```
-
-## Backward Compatibility
-
-Legacy `PORTAINER_*` env vars (`PORTAINER_API_KEY`, `PORTAINER_BASE_URL`, `PORTAINER_GIT_USERNAME`, `PORTAINER_GIT_TOKEN`) are auto-detected as a `default` instance.

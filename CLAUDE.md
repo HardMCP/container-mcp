@@ -6,12 +6,13 @@ An MCP server providing tools to manage Docker infrastructure through Portainer'
 
 ## Configuration
 
-| Env Var | Description | Required |
+| Env Var Pattern | Description | Required |
 |---------|-------------|----------|
-| `MCP_PORTAINER_API_KEY` | Portainer API key | Yes |
-| `MCP_PORTAINER_BASE_URL` | Portainer URL (e.g. `https://portainer.example.com`) | Yes |
-| `MCP_PORTAINER_GITLAB_USERNAME` | GitLab username for private repo auth | For private repos |
-| `MCP_PORTAINER_GITLAB_TOKEN` | GitLab token (SecretStr) for private repo auth | For private repos |
+| `CONTAINER_PROVIDER__{NAME}__TYPE` | Provider type (e.g. `portainer`) | Yes |
+| `CONTAINER_PROVIDER__{NAME}__URL` | Portainer URL (e.g. `https://portainer.example.com`) | Yes |
+| `CONTAINER_PROVIDER__{NAME}__TOKEN` | Portainer API key | Yes |
+| `CONTAINER_PROVIDER__{NAME}__GIT_USERNAME` | Git username for private repo auth | For private repos |
+| `CONTAINER_PROVIDER__{NAME}__GIT_TOKEN` | Git PAT (read-only) for private repo auth | For private repos |
 
 Git credentials are loaded from config automatically — **never passed as tool arguments**.
 
