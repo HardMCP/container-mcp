@@ -99,7 +99,7 @@ class PortainerClient(ContainerClient):
     ) -> dict:
         """Create a standalone stack from a git repository."""
         username = self._config.get("git_username", "")
-        token = self._config.get("git_token", "")
+        token = self._config.get("git_token_repo_read", "")
         use_auth = bool(username and token)
 
         body: dict = {
@@ -156,7 +156,7 @@ class PortainerClient(ContainerClient):
     ) -> dict:
         """Update a git-based stack."""
         username = self._config.get("git_username", "")
-        token = self._config.get("git_token", "")
+        token = self._config.get("git_token_repo_read", "")
         use_auth = bool(username and token)
 
         body: dict = {

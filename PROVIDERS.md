@@ -15,7 +15,7 @@ CONTAINER_PROVIDER__{INSTANCE}__{FIELD}=value
 | `URL` | Yes | Portainer base URL |
 | `TOKEN` | Yes | Portainer API key |
 | `GIT_USERNAME` | No | Git username for git-based stack deployments |
-| `GIT_TOKEN` | No | Git PAT for git-based stack deployments |
+| `GIT_TOKEN_REPO_READ` | No | Git PAT for git-based stack deployments |
 
 ### ⚠️ Git Credential Security
 
@@ -52,5 +52,5 @@ environment:
   # Optional: only needed for git-based stack deployments.
   # Must be a read-only (read_repository) scoped token. See security note above.
   CONTAINER_PROVIDER__PROD__GIT_USERNAME: deploy-bot
-  CONTAINER_PROVIDER__PROD__GIT_TOKEN: ${GIT_DEPLOY_TOKEN}
+  CONTAINER_PROVIDER__PROD__GIT_TOKEN_REPO_READ: ${GIT_TOKEN_REPO_READ}
 ```

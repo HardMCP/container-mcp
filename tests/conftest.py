@@ -39,7 +39,7 @@ def test_settings(monkeypatch):
     monkeypatch.setenv("CONTAINER_PROVIDER__DEFAULT__URL", TEST_BASE_URL)
     monkeypatch.setenv("CONTAINER_PROVIDER__DEFAULT__TOKEN", TEST_API_KEY)
     monkeypatch.setenv("CONTAINER_PROVIDER__DEFAULT__GIT_USERNAME", "")
-    monkeypatch.setenv("CONTAINER_PROVIDER__DEFAULT__GIT_TOKEN", "")
+    monkeypatch.setenv("CONTAINER_PROVIDER__DEFAULT__GIT_TOKEN_REPO_READ", "")
 
 
 @pytest.fixture

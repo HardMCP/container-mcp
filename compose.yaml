@@ -1,5 +1,5 @@
 services:
-  mcp-container:
+  mcp-portainer:
     build: .
     ports:
       - "8000:8000"
@@ -9,6 +9,6 @@ services:
       CONTAINER_PROVIDER__DEFAULT__URL: https://portainer.example.com
       CONTAINER_PROVIDER__DEFAULT__TOKEN: ${PORTAINER_API_KEY}
       # Optional: for git-based stack deployments from private repos.
-      # GIT_TOKEN must be read-only scoped (e.g. read_repository). See PROVIDERS.md.
+      # GIT_TOKEN_REPO_READ must be read-only scoped (e.g. read_repository). See PROVIDERS.md.
       CONTAINER_PROVIDER__DEFAULT__GIT_USERNAME: ${GIT_USERNAME:-}
-      CONTAINER_PROVIDER__DEFAULT__GIT_TOKEN: ${GIT_DEPLOY_TOKEN:-}
+      CONTAINER_PROVIDER__DEFAULT__GIT_TOKEN_REPO_READ: ${GIT_TOKEN_REPO_READ:-}
