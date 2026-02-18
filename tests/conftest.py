@@ -79,7 +79,7 @@ SAMPLE_ENDPOINTS = [
 ]
 
 SAMPLE_STACKS = [
-    {"Id": 1, "Name": "web", "Type": 2, "EndpointId": 1, "Status": 1},
+    {"Id": 1, "Name": "web", "Type": 2, "EndpointId": 1, "Status": 1, "GitConfig": {"URL": "https://gitlab.example.com/group/repo.git", "ReferenceName": "main", "ConfigFilePath": "compose.yaml"}},
     {"Id": 2, "Name": "monitoring", "Type": 2, "EndpointId": 2, "Status": 1},
 ]
 

@@ -72,6 +72,9 @@ class TestStackTools:
 
     @pytest.mark.asyncio
     async def test_redeploy_stack(self, test_settings, mock_api, client):
+        mock_api.get("/stacks/1").mock(
+            return_value=Response(200, json=SAMPLE_STACKS[0])
+        )
         mock_api.put(url__regex=r"/stacks/1/git/redeploy.*").mock(
             return_value=Response(200, json={"Id": 1, "Name": "web"})
         )
