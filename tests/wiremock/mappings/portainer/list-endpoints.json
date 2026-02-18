@@ -1,0 +1,14 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/endpoints"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": [
+      { "Id": 1, "Name": "local", "Type": 1, "URL": "unix:///var/run/docker.sock", "Status": 1, "PublicURL": "" },
+      { "Id": 2, "Name": "remote", "Type": 1, "URL": "tcp://10.0.0.5:2375", "Status": 1, "PublicURL": "" }
+    ]
+  }
+}

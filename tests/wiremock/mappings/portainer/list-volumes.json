@@ -1,0 +1,16 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/api/endpoints/[0-9]+/docker/volumes"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "Volumes": [
+        { "Name": "data-vol", "Driver": "local", "Mountpoint": "/var/lib/docker/volumes/data-vol/_data", "CreatedAt": "2024-01-01T00:00:00Z", "Labels": {} }
+      ],
+      "Warnings": null
+    }
+  }
+}

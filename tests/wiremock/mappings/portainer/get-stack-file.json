@@ -1,0 +1,11 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/api/stacks/[0-9]+/file"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": { "StackFileContent": "version: '3'\nservices:\n  web:\n    image: nginx" }
+  }
+}

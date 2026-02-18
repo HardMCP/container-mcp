@@ -1,0 +1,14 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/stacks"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": [
+      { "Id": 1, "Name": "web", "Type": 2, "EndpointId": 1, "Status": 1, "CreationDate": 1700000000, "Env": [] },
+      { "Id": 2, "Name": "monitoring", "Type": 2, "EndpointId": 2, "Status": 1, "CreationDate": 1700000000, "Env": [] }
+    ]
+  }
+}

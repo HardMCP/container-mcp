@@ -1,0 +1,11 @@
+{
+  "request": {
+    "method": "POST",
+    "urlPath": "/api/stacks/create/standalone/repository"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": { "Id": 4, "Name": "git-stack", "Type": 2, "EndpointId": 1, "Status": 1 }
+  }
+}

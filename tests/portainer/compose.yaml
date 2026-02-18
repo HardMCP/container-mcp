@@ -1,0 +1,21 @@
+services:
+  dind:
+    image: docker:dind
+    privileged: true
+    environment:
+      DOCKER_TLS_CERTDIR: ""
+    command: ["dockerd", "--host=tcp://0.0.0.0:2375", "--tls=false"]
+    healthcheck:
+      test: ["CMD", "docker", "-H", "tcp://localhost:2375", "info"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  portainer:
+    image: portainer/portainer-ce:latest
+    ports:
+      - "${PORTAINER_PORT:-9000}:9000"
+    depends_on:
+      dind:
+        condition: service_healthy
+    restart: unless-stopped

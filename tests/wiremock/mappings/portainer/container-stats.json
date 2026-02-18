@@ -1,0 +1,16 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/api/endpoints/[0-9]+/docker/containers/[^/]+/stats"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "cpu_stats": { "cpu_usage": { "total_usage": 200 }, "system_cpu_usage": 1000, "online_cpus": 2 },
+      "precpu_stats": { "cpu_usage": { "total_usage": 100 }, "system_cpu_usage": 500 },
+      "memory_stats": { "usage": 1048576, "limit": 2097152 },
+      "networks": { "eth0": { "rx_bytes": 1000, "tx_bytes": 2000 } }
+    }
+  }
+}
