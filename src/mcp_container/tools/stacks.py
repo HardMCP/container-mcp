@@ -66,6 +66,11 @@ def register(mcp: FastMCP) -> None:
 
         Requires: Environment administrator or stack management permission on the endpoint
 
+        Security: If the provider has git credentials configured, the git token is sent
+        in plaintext in the request body to Portainer. Use a read-only scoped token
+        (e.g. read_repository). After creation, prefer redeploy_stack which uses
+        Portainer's stored credentials and does not re-send the token.
+
         Args:
             endpoint_id: Target endpoint ID.
             name: Stack name.
@@ -118,6 +123,9 @@ def register(mcp: FastMCP) -> None:
         """Update a stack by pulling latest from a git repository and redeploying.
 
         Requires: Environment administrator or stack management permission on the endpoint
+
+        Security: Git credentials are sent in plaintext to Portainer (same as create_stack).
+        Prefer redeploy_stack for routine updates — it uses Portainer's stored credentials.
 
         Args:
             stack_id: The stack ID to update.
@@ -173,6 +181,10 @@ def register(mcp: FastMCP) -> None:
         """Git-pull and redeploy an existing git-based stack.
 
         Requires: Environment administrator or stack management permission on the endpoint
+
+        Security: This is the preferred method for routine updates. Portainer uses its
+        stored git credentials from the initial stack creation — no git token is sent
+        in this request.
 
         Args:
             stack_id: The stack ID to redeploy.

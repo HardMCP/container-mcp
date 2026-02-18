@@ -15,6 +15,14 @@ An MCP server providing tools to manage Docker infrastructure through Portainer'
 
 Git credentials are loaded from config automatically — **never passed as tool arguments**.
 
+### ⚠️ Git Token Security
+
+The git token is sent in **plaintext** in the request body to Portainer when creating or
+updating git-based stacks. This is a Portainer API requirement. The token **must** be
+scoped to **read-only** (`read_repository` on GitLab, or equivalent). After initial stack
+creation, use `redeploy_stack` which uses Portainer's stored credentials and does not
+re-send the token. See `PROVIDERS.md` for full details.
+
 ## Available Tools
 
 ### Endpoints (read-only)
