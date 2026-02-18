@@ -35,10 +35,11 @@ def reset_client():
 @pytest.fixture
 def test_settings(monkeypatch):
     """Provide test settings with dummy values."""
-    monkeypatch.setenv("PORTAINER_API_KEY", TEST_API_KEY)
-    monkeypatch.setenv("PORTAINER_BASE_URL", TEST_BASE_URL)
-    monkeypatch.setenv("PORTAINER_GIT_USERNAME", "")
-    monkeypatch.setenv("PORTAINER_GIT_TOKEN", "")
+    monkeypatch.setenv("CONTAINER_PROVIDER__DEFAULT__TYPE", "portainer")
+    monkeypatch.setenv("CONTAINER_PROVIDER__DEFAULT__URL", TEST_BASE_URL)
+    monkeypatch.setenv("CONTAINER_PROVIDER__DEFAULT__TOKEN", TEST_API_KEY)
+    monkeypatch.setenv("CONTAINER_PROVIDER__DEFAULT__GIT_USERNAME", "")
+    monkeypatch.setenv("CONTAINER_PROVIDER__DEFAULT__GIT_TOKEN_REPO_READ", "")
 
 
 @pytest.fixture

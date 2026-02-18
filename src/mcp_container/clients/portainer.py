@@ -99,7 +99,7 @@ class PortainerClient(ContainerClient):
     ) -> dict:
         """Create a standalone stack from a git repository."""
         username = self._config.get("git_username", "")
-        token = self._config.get("git_token", "")
+        token = self._config.get("git_token_repo_read", "")
         use_auth = bool(username and token)
 
         body: dict = {
@@ -156,7 +156,7 @@ class PortainerClient(ContainerClient):
     ) -> dict:
         """Update a git-based stack."""
         username = self._config.get("git_username", "")
-        token = self._config.get("git_token", "")
+        token = self._config.get("git_token_repo_read", "")
         use_auth = bool(username and token)
 
         body: dict = {
@@ -185,7 +185,11 @@ class PortainerClient(ContainerClient):
         pull_image: bool = True,
         env: list[dict] | None = None,
     ) -> dict:
-        """Git-pull and redeploy an existing git-based stack."""
+        """Git-pull and redeploy an existing git-based stack.
+
+        Uses Portainer's stored git credentials from the initial stack creation.
+        No git token is sent in this request.
+        """
         stack = await self.get_stack(stack_id)
         if stack.get("GitConfig") is None:
             raise ValueError(
@@ -194,17 +198,17 @@ class PortainerClient(ContainerClient):
                 f"Use update_stack_string to update inline stacks."
             )
 
-        username = self._config.get("git_username", "")
-        token = self._config.get("git_token", "")
-        use_auth = bool(username and token)
+        # Portainer stores git credentials on the stack object after creation.
+        # Setting repositoryAuthentication=true with no password tells Portainer
+        # to use its stored credentials. We never re-send the git token here.
+        has_auth = (
+            stack.get("GitConfig", {}).get("Authentication") is not None
+        )
 
         body: dict = {
             "pullImage": pull_image,
-            "repositoryAuthentication": use_auth,
+            "repositoryAuthentication": has_auth,
         }
-        if use_auth:
-            body["repositoryUsername"] = username
-            body["repositoryPassword"] = token
         if env:
             body["env"] = env
         return await self.put(
