@@ -7,6 +7,8 @@ Run with:
 
 import pytest
 
+pytestmark = pytest.mark.integration
+
 
 @pytest.mark.asyncio
 async def test_list_endpoints(live_client):
