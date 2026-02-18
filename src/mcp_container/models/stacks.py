@@ -18,7 +18,7 @@ class Stack(MCPBaseModel):
     status: int
     endpoint_id: int
     creation_date: int = 0
-    env: list[dict] = []
+    env_names: list[str] = []
     git_config: GitConfig | None = None
 
     @classmethod
@@ -38,7 +38,7 @@ class Stack(MCPBaseModel):
             status=data.get("Status", 0),
             endpoint_id=data.get("EndpointId", 0),
             creation_date=data.get("CreationDate", 0),
-            env=data.get("Env", []),
+            env_names=[e.get("name", "") for e in data.get("Env", []) if e.get("name")],
             git_config=git_config,
         )
 
@@ -52,9 +52,8 @@ class Stack(MCPBaseModel):
             f"endpoint_id: {self.endpoint_id}",
             f"creation_date: {self.creation_date}",
         ]
-        if self.env:
-            env_str = ", ".join(f"{e.get('name', '')}={e.get('value', '')}" for e in self.env)
-            lines.append(f"env: {env_str}")
+        if self.env_names:
+            lines.append(f"env_vars: {', '.join(self.env_names)}")
         if self.git_config:
             lines.append(f"git_repo: {self.git_config.repo_url}")
             lines.append(f"git_branch: {self.git_config.branch}")
