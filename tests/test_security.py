@@ -1,30 +1,44 @@
-"""Security tests — verify blocked operations don't exist."""
-
-import inspect
+"""Security tests — verify permission system controls tool registration."""
 
 import pytest
 
-from mcp_container.clients.portainer import PortainerClient
+from hardmcp.permissions import PermissionCategory, PermissionConfig, is_tool_permitted
 
 
-class TestBlockedOperations:
-    """Verify that dangerous operations are NOT implemented."""
+class TestPermissionSystem:
+    """Verify that the permission system correctly gates tools."""
 
-    def test_no_exec_method(self):
-        """No exec/attach methods on the client."""
-        members = [name for name, _ in inspect.getmembers(PortainerClient)]
-        for name in members:
-            assert "exec" not in name.lower(), f"Blocked: {name} looks like exec"
-            assert "attach" not in name.lower(), f"Blocked: {name} looks like attach"
+    def test_delete_denied_by_default(self):
+        """Default config denies DELETE tools."""
+        config = PermissionConfig()  # defaults: read=True, write=True, delete=False
+        assert not is_tool_permitted("delete_stack", PermissionCategory.DELETE, config)
+        assert not is_tool_permitted("kill_container", PermissionCategory.DELETE, config)
 
-    def test_no_delete_methods(self):
-        """No delete methods on the client."""
-        members = [name for name, _ in inspect.getmembers(PortainerClient)]
-        for name in members:
-            assert not name.startswith("delete_"), f"Blocked: {name} is a delete operation"
-            assert not name.startswith("remove_"), f"Blocked: {name} is a remove operation"
+    def test_read_write_allowed_by_default(self):
+        """Default config allows READ and WRITE tools."""
+        config = PermissionConfig()
+        assert is_tool_permitted("list_stacks", PermissionCategory.READ, config)
+        assert is_tool_permitted("create_stack", PermissionCategory.WRITE, config)
+        assert is_tool_permitted("exec_container", PermissionCategory.WRITE, config)
 
-    def test_no_http_delete(self):
-        """Client source code should not contain any DELETE requests."""
-        source = inspect.getsource(PortainerClient)
-        assert ".delete(" not in source, "No HTTP DELETE calls allowed"
+    def test_atomic_deny_overrides_meta(self):
+        """Atomic deny wins over meta category."""
+        config = PermissionConfig(write=True, deny_tools=frozenset({"exec_container"}))
+        assert not is_tool_permitted("exec_container", PermissionCategory.WRITE, config)
+        # Other write tools still allowed
+        assert is_tool_permitted("create_stack", PermissionCategory.WRITE, config)
+
+    def test_atomic_allow_overrides_meta(self):
+        """Atomic allow overrides meta category denial."""
+        config = PermissionConfig(delete=False, allow_tools=frozenset({"delete_stack"}))
+        assert is_tool_permitted("delete_stack", PermissionCategory.DELETE, config)
+        # Other delete tools still denied
+        assert not is_tool_permitted("kill_container", PermissionCategory.DELETE, config)
+
+    def test_deny_beats_allow(self):
+        """Atomic deny beats atomic allow."""
+        config = PermissionConfig(
+            allow_tools=frozenset({"exec_container"}),
+            deny_tools=frozenset({"exec_container"}),
+        )
+        assert not is_tool_permitted("exec_container", PermissionCategory.WRITE, config)

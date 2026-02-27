@@ -1,11 +1,6 @@
 """Tests for Pydantic models."""
 
-from mcp_container.models.endpoints import Endpoint
-from mcp_container.models.stacks import Stack
-from mcp_container.models.containers import Container, ContainerStats
-from mcp_container.models.images import Image
-from mcp_container.models.volumes import Volume
-from mcp_container.models.networks import Network
+from hardmcp.models.container import Endpoint, Stack, Container, ContainerStats, Image, Volume, Network
 from tests.conftest import (
     SAMPLE_ENDPOINTS,
     SAMPLE_STACKS,

@@ -7,10 +7,12 @@ Integration tests use WireMock containers (docker compose up).
 import os
 
 import pytest
+import pytest_asyncio
 import respx
 
-from mcp_container.config import _load_providers, _clients
-from mcp_container.clients.portainer import PortainerClient
+from hardmcp.config import ProviderConfig
+from mcp_container.providers.portainer import PortainerClient
+import mcp_container.providers as providers_mod
 
 # --- Test constants ---
 
@@ -25,21 +27,17 @@ WIREMOCK_URL = os.getenv("WIREMOCK_URL", "http://localhost:8180")
 @pytest.fixture(autouse=True)
 def reset_client():
     """Reset cached clients between tests."""
-    _clients.clear()
-    _load_providers.cache_clear()
+    providers_mod._client = None
     yield
-    _clients.clear()
-    _load_providers.cache_clear()
+    providers_mod._client = None
 
 
 @pytest.fixture
 def test_settings(monkeypatch):
     """Provide test settings with dummy values."""
-    monkeypatch.setenv("CONTAINER_PROVIDER__DEFAULT__TYPE", "portainer")
-    monkeypatch.setenv("CONTAINER_PROVIDER__DEFAULT__URL", TEST_BASE_URL)
-    monkeypatch.setenv("CONTAINER_PROVIDER__DEFAULT__TOKEN", TEST_API_KEY)
-    monkeypatch.setenv("CONTAINER_PROVIDER__DEFAULT__GIT_USERNAME", "")
-    monkeypatch.setenv("CONTAINER_PROVIDER__DEFAULT__GIT_TOKEN_REPO_READ", "")
+    monkeypatch.setenv("MCP_PROVIDER_TYPE", "portainer")
+    monkeypatch.setenv("MCP_PROVIDER_URL", TEST_BASE_URL)
+    monkeypatch.setenv("MCP_PROVIDER_TOKEN", TEST_API_KEY)
 
 
 @pytest.fixture
@@ -52,22 +50,15 @@ def mock_api():
 @pytest.fixture
 def client():
     """PortainerClient for unit tests (respx-mocked)."""
-    return PortainerClient(
-        config={"url": TEST_BASE_URL, "token": TEST_API_KEY},
-        name="test",
-    )
-
-
-import pytest_asyncio
+    config = ProviderConfig(provider_type="portainer", base_url=TEST_BASE_URL, token=TEST_API_KEY)
+    return PortainerClient(config)
 
 
 @pytest_asyncio.fixture
 async def wiremock_client():
     """PortainerClient pointed at WireMock (requires docker compose up)."""
-    c = PortainerClient(
-        config={"url": WIREMOCK_URL, "token": TEST_API_KEY},
-        name="wiremock",
-    )
+    config = ProviderConfig(provider_type="portainer", base_url=WIREMOCK_URL, token=TEST_API_KEY)
+    c = PortainerClient(config)
     yield c
     await c.close()
 

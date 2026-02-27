@@ -3,7 +3,6 @@
 import pytest
 from httpx import Response
 
-from mcp_container.clients.portainer import PortainerClient
 from tests.conftest import SAMPLE_CONTAINERS
 
 

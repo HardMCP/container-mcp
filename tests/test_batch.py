@@ -10,17 +10,12 @@ from tests.conftest import SAMPLE_CONTAINERS, TEST_BASE_URL, TEST_API_KEY
 
 
 @pytest.mark.asyncio
-async def test_export_container_batch(test_settings, mock_api):
+async def test_export_container_batch(test_settings, mock_api, client):
     mock_api.get("/endpoints/1/docker/containers/json").mock(
         return_value=Response(200, json=SAMPLE_CONTAINERS)
     )
 
-    # Initialize a client in the config registry
-    from mcp_container.config import _clients, _load_providers
-    from mcp_container.clients.portainer import PortainerClient
-    _load_providers.cache_clear()
-
-    path = await export_container_batch(endpoint_id=1, prompt_template="health_check")
+    path = await export_container_batch(client=client, endpoint_id=1, prompt_template="health_check")
     with open(path) as f:
         lines = f.readlines()
     assert len(lines) == 1
@@ -30,6 +25,6 @@ async def test_export_container_batch(test_settings, mock_api):
 
 
 @pytest.mark.asyncio
-async def test_export_invalid_template(test_settings):
+async def test_export_invalid_template(test_settings, client):
     with pytest.raises(ValueError, match="Unknown template"):
-        await export_container_batch(prompt_template="nonexistent")
+        await export_container_batch(client=client, prompt_template="nonexistent")

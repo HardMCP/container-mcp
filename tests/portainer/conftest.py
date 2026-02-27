@@ -13,7 +13,8 @@ import httpx
 import pytest
 import pytest_asyncio
 
-from mcp_container.clients.portainer import PortainerClient
+from hardmcp.config import ProviderConfig
+from mcp_container.providers.portainer import PortainerClient
 
 PORTAINER_URL = os.getenv("PORTAINER_TEST_URL", "http://localhost:9000")
 ADMIN_USER = "admin"
@@ -87,9 +88,7 @@ def portainer_token():
 @pytest_asyncio.fixture
 async def live_client(portainer_token):
     """PortainerClient connected to the test Portainer CE instance."""
-    c = PortainerClient(
-        config={"url": PORTAINER_URL, "token": portainer_token},
-        name="integration",
-    )
+    config = ProviderConfig(provider_type="portainer", base_url=PORTAINER_URL, token=portainer_token)
+    c = PortainerClient(config)
     yield c
     await c.close()

@@ -2,21 +2,29 @@
 
 from fastmcp import FastMCP
 
-from mcp_container.tools import containers as containers_tools
-from mcp_container.tools import endpoints as endpoints_tools
-from mcp_container.tools import images as images_tools
-from mcp_container.tools import networks as networks_tools
-from mcp_container.tools import providers as providers_tools
-from mcp_container.tools import stacks as stacks_tools
-from mcp_container.tools import volumes as volumes_tools
+from hardmcp.config import ProviderConfig
+from hardmcp.permissions import PermissionConfig
+
+from mcp_container.tools import (
+    endpoints as endpoints_tools,
+    stacks as stacks_tools,
+    containers as containers_tools,
+    images as images_tools,
+    volumes as volumes_tools,
+    networks as networks_tools,
+)
 
 
-def register_tools(mcp: FastMCP) -> None:
+def register_all(
+    mcp: FastMCP,
+    provider_config: ProviderConfig,
+    permission_config: PermissionConfig,
+    client,
+) -> None:
     """Register all tools with the MCP server."""
-    providers_tools.register(mcp)
-    endpoints_tools.register(mcp)
-    stacks_tools.register(mcp)
-    containers_tools.register(mcp)
-    images_tools.register(mcp)
-    volumes_tools.register(mcp)
-    networks_tools.register(mcp)
+    endpoints_tools.register(mcp, permission_config, client)
+    stacks_tools.register(mcp, permission_config, client)
+    containers_tools.register(mcp, permission_config, client)
+    images_tools.register(mcp, permission_config, client)
+    volumes_tools.register(mcp, permission_config, client)
+    networks_tools.register(mcp, permission_config, client)

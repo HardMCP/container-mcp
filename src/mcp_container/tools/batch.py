@@ -7,8 +7,7 @@ import os
 import tempfile
 from pathlib import Path
 
-from mcp_container.clients import get_client
-from mcp_container.models.containers import Container
+from hardmcp.models.container import Container
 
 DEFAULT_BATCH_MODEL = os.environ.get("MCP_BATCH_MODEL", "claude-sonnet-4-20250514")
 
@@ -29,23 +28,15 @@ TEMPLATES = {
 
 
 async def export_container_batch(
+    client,
     endpoint_id: int = 1,
     prompt_template: str = "health_check",
 ) -> str:
-    """Fetch all containers and export as Anthropic JSONL batch file.
-
-    Args:
-        endpoint_id: Portainer endpoint ID.
-        prompt_template: One of "health_check", "security_audit", "optimize".
-
-    Returns:
-        Path to the generated JSONL file.
-    """
+    """Fetch all containers and export as Anthropic JSONL batch file."""
     template = TEMPLATES.get(prompt_template)
     if not template:
         raise ValueError(f"Unknown template '{prompt_template}'. Use: {', '.join(TEMPLATES)}")
 
-    client = get_client()
     raw = await client.list_containers(endpoint_id, all=True)
     containers = [Container.from_api(c) for c in raw]
 
@@ -58,10 +49,7 @@ async def export_container_batch(
                     "model": DEFAULT_BATCH_MODEL,
                     "max_tokens": 1024,
                     "messages": [
-                        {
-                            "role": "user",
-                            "content": template.format(container_text=str(container)),
-                        }
+                        {"role": "user", "content": template.format(container_text=str(container))},
                     ],
                 },
             }
